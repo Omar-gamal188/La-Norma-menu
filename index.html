@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Norma Café - Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-brown: #8B4513;
+            --warm-beige: #F5F5DC;
+            --cream: #FFF8DC;
+            --dark-brown: #654321;
+            --light-brown: #D2B48C;
+            --text-dark: #3C2415;
+            --accent-gold: #DAA520;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--cream);
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(255, 248, 220, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(139, 69, 19, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-brown);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-brown);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* Menu Navigation */
+        .menu-nav {
+            background: var(--warm-beige);
+            padding: 2rem 0;
+            margin-top: 80px;
+            border-bottom: 2px solid var(--light-brown);
+        }
+
+        .menu-nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .menu-nav-links a {
+            padding: 12px 25px;
+            background: white;
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-nav-links a:hover,
+        .menu-nav-links a.active {
+            background: var(--primary-brown);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 3rem 0;
+            min-height: 70vh;
+        }
+
+        .menu-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .menu-section.active {
+            display: block;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 0 1rem;
+        }
+
+        .section-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--primary-brown);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--dark-brown);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .menu-grid {
+            display: grid;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .menu-item-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .menu-item-content {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary-brown);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .menu-item .subtitle {
+            font-style: italic;
+            color: var(--dark-brown);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .menu-item p {
+            color: var(--text-dark);
+            line-height: 1.7;
+            flex-grow: 1;
+        }
+
+        /* Specific category styling */
+        .coffee-grid { grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); }
+        .drinks-grid { grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); }
+        .desserts-grid { grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); }
+        .sandwiches-grid { grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); }
+
+        /* Coffee Images */
+        .espresso { background-image: url('https://images.unsplash.com/photo-1510707577719-ae7c14805e76?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .cappuccino { background-image: url('https://images.unsplash.com/photo-1572442388796-11668a67e53d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .latte { background-image: url('https://images.unsplash.com/photo-1461023058943-07fcbe16d735?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .macchiato { background-image: url('https://images.unsplash.com/photo-1485808191679-5f86510681a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .mocha { background-image: url('https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .americano { background-image: url('https://images.unsplash.com/photo-1559056199-641a0ac8b55e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .flatwhite { background-image: url('https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+
+        /* Cold Drinks Images */
+        .iced-coffee { background-image: url('https://images.unsplash.com/photo-1517701604599-bb29b565090c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .iced-latte { background-image: url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .cold-brew { background-image: url('https://images.unsplash.com/photo-1461023058943-07fcbe16d735?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .frappe { background-image: url('https://images.unsplash.com/photo-1570197788417-0e82375c9371?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .mango-smoothie { background-image: url('https://images.unsplash.com/photo-1546554137-f86b9593a222?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .berry-smoothie { background-image: url('https://images.unsplash.com/photo-1553530666-ba11a7da3888?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .mint-frappe { background-image: url('https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .iced-tea { background-image: url('https://images.unsplash.com/photo-1556679343-c7306c1976bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+
+        /* Dessert Images */
+        .cheesecake { background-image: url('https://images.unsplash.com/photo-1533134242443-d4fd215305ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .brownie { background-image: url('https://images.unsplash.com/photo-1606313564200-e75d5e30476c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .croissant { background-image: url('https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .muffin { background-image: url('https://images.unsplash.com/photo-1607958996333-41aef7caefaa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .tiramisu { background-image: url('https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .danish { background-image: url('https://images.unsplash.com/photo-1549903072-7e6e0bedb7fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .lemon-tart { background-image: url('https://images.unsplash.com/photo-1519915028121-7d3463d20b13?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .cookies { background-image: url('https://images.unsplash.com/photo-1558961363-fa8fdf82db35?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+
+        /* Sandwich Images */
+        .club-sandwich { background-image: url('https://images.unsplash.com/photo-1553909489-cd47e0ef937f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .tuna-melt { background-image: url('https://images.unsplash.com/photo-1539252554453-80ab65ce3586?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .panini { background-image: url('https://images.unsplash.com/photo-1509722747041-616f39b57569?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .veggie-wrap { background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .pulled-pork { background-image: url('https://images.unsplash.com/photo-1606728035253-49e8a23146de?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .caprese { background-image: url('https://images.unsplash.com/photo-1571091718767-18b5b1457add?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .turkey-avocado { background-image: url('https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .breakfast-sandwich { background-image: url('https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: var(--cream);
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 248, 220, 0.1);
+            color: var(--light-brown);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+            .container { padding: 0 1rem; }
+            
+            .section-header h1 {
+                font-size: 2.5rem;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .menu-nav-links {
+                gap: 1rem;
+                justify-content: center;
+            }
+            
+            .menu-nav-links a {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .coffee-grid,
+            .drinks-grid,
+            .desserts-grid,
+            .sandwiches-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-item {
+                margin: 0 1rem;
+            }
+            
+            .menu-item h3 {
+                font-size: 1.5rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <i class="fas fa-coffee"></i>
+                    La Norma Café
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#" class="active">Menu</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="menu-nav">
+        <div class="container">
+            <div class="menu-nav-links">
+                <a href="#" onclick="showSection('coffee')" class="active" id="coffee-nav">
+                    <i class="fas fa-coffee"></i> Coffee
+                </a>
+                <a href="#" onclick="showSection('cold-drinks')" id="cold-drinks-nav">
+                    <i class="fas fa-snowflake"></i> Cold Drinks
+                </a>
+                <a href="#" onclick="showSection('desserts')" id="desserts-nav">
+                    <i class="fas fa-birthday-cake"></i> Desserts
+                </a>
+                <a href="#" onclick="showSection('sandwiches')" id="sandwiches-nav">
+                    <i class="fas fa-hamburger"></i> Sandwiches
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- Coffee Section -->
+            <section id="coffee" class="menu-section active">
+                <div class="section-header">
+                    <h1><i class="fas fa-coffee"></i> Coffee Collection</h1>
+                    <p>Step into a world where every bean tells a story and every cup is crafted with passion. Our coffee collection celebrates the rich tradition of artisanal brewing, featuring premium beans sourced from the world's finest coffee regions.</p>
+                </div>
+                
+                <div class="menu-grid coffee-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-image espresso"></div>
+                        <div class="menu-item-content">
+                            <h3>Classic Espresso <span class="price">$3.50</span></h3>
+                            <div class="subtitle">The foundation of great coffee</div>
+                            <p>A bold, concentrated shot of pure coffee perfection. Our signature espresso blend delivers rich, complex flavors with a golden crema that speaks to the quality of our carefully selected beans. Perfect for those who appreciate coffee in its purest form.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image cappuccino"></div>
+                        <div class="menu-item-content">
+                            <h3>Cappuccino <span class="price">$4.75</span></h3>
+                            <div class="subtitle">Where espresso meets silky perfection</div>
+                            <p>Equal parts espresso, steamed milk, and luxurious foam create this timeless Italian classic. Each cappuccino is artfully crafted with our signature microfoam, creating a velvety texture that perfectly balances the bold espresso beneath.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image latte"></div>
+                        <div class="menu-item-content">
+                            <h3>Caffè Latte <span class="price">$5.25</span></h3>
+                            <div class="subtitle">Smooth, creamy, irresistible</div>
+                            <p>Our rich espresso embraced by steamed milk and finished with a delicate layer of foam. This beloved favorite offers a perfect harmony of coffee strength and creamy smoothness, making it ideal for any time of day.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image macchiato"></div>
+                        <div class="menu-item-content">
+                            <h3>Caramel Macchiato <span class="price">$5.75</span></h3>
+                            <div class="subtitle">Sweet indulgence meets bold espresso</div>
+                            <p>Vanilla-infused steamed milk marked with our signature espresso and finished with a drizzle of rich caramel sauce. This sweet and sophisticated drink offers layers of flavor that dance on your palate.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image mocha"></div>
+                        <div class="menu-item-content">
+                            <h3>Mocha Deluxe <span class="price">$6.00</span></h3>
+                            <div class="subtitle">Where coffee meets chocolate heaven</div>
+                            <p>Our premium espresso blended with rich Belgian chocolate, steamed milk, and topped with whipped cream and a dusting of cocoa powder. It's like a warm hug in a cup for chocolate and coffee lovers alike.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image americano"></div>
+                        <div class="menu-item-content">
+                            <h3>Americano <span class="price">$4.00</span></h3>
+                            <div class="subtitle">Bold simplicity at its finest</div>
+                            <p>Pure espresso lengthened with hot water, creating a clean, strong coffee that highlights the nuanced flavors of our bean blend. Perfect for those who enjoy their coffee strong yet smooth.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image flatwhite"></div>
+                        <div class="menu-item-content">
+                            <h3>Flat White <span class="price">$5.50</span></h3>
+                            <div class="subtitle">Australian elegance in every sip</div>
+                            <p>Double shot of espresso combined with perfectly steamed milk, creating a coffee-forward drink with a velvety microfoam. Stronger than a latte, smoother than a cappuccino.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cold Drinks Section -->
+            <section id="cold-drinks" class="menu-section">
+                <div class="section-header">
+                    <h1><i class="fas fa-snowflake"></i> Cold Drinks</h1>
+                    <p>When the sun shines bright and you crave something cool and invigorating, our cold drinks collection is your perfect escape. From icy coffee creations that awaken your senses to fruit-packed smoothies that nourish your soul, each refreshing sip is designed to cool you down and lift you up.</p>
+                </div>
+                
+                <div class="menu-grid drinks-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-image iced-coffee"></div>
+                        <div class="menu-item-content">
+                            <h3>Iced Coffee Classic <span class="price">$4.25</span></h3>
+                            <div class="subtitle">Pure coffee refreshment</div>
+                            <p>Our signature espresso blend served over ice, delivering bold coffee flavor in a refreshing format. Simple, pure, and perfectly chilled for those who love their coffee cold and strong.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image iced-latte"></div>
+                        <div class="menu-item-content">
+                            <h3>Iced Vanilla Latte <span class="price">$5.50</span></h3>
+                            <div class="subtitle">Creamy coolness with a vanilla twist</div>
+                            <p>Rich espresso combined with cold milk and vanilla syrup, served over ice. This smooth and creamy drink offers the perfect balance of coffee strength and sweet vanilla comfort.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image cold-brew"></div>
+                        <div class="menu-item-content">
+                            <h3>Cold Brew Supreme <span class="price">$5.00</span></h3>
+                            <div class="subtitle">Smooth, bold, never bitter</div>
+                            <p>Slow-steeped for 16 hours to extract maximum flavor while maintaining smoothness. Our cold brew offers a naturally sweet, full-bodied coffee experience that's never bitter or acidic.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image frappe"></div>
+                        <div class="menu-item-content">
+                            <h3>Caramel Frappé <span class="price">$6.25</span></h3>
+                            <div class="subtitle">Blended bliss with caramel indulgence</div>
+                            <p>Coffee, milk, and ice blended to perfection, topped with whipped cream and a generous drizzle of caramel sauce. This dessert-like drink is pure indulgence in every sip.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image mango-smoothie"></div>
+                        <div class="menu-item-content">
+                            <h3>Tropical Mango Smoothie <span class="price">$6.00</span></h3>
+                            <div class="subtitle">Sunshine in a glass</div>
+                            <p>Fresh mango, banana, and tropical fruits blended with yogurt and a splash of coconut milk. This vitamin-packed smoothie brings the tropics to your taste buds.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image berry-smoothie"></div>
+                        <div class="menu-item-content">
+                            <h3>Berry Blast Smoothie <span class="price">$6.00</span></h3>
+                            <div class="subtitle">Antioxidant-rich refreshment</div>
+                            <p>A powerful blend of strawberries, blueberries, raspberries, and blackberries with yogurt and honey. This purple-hued powerhouse is as nutritious as it is delicious.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image mint-frappe"></div>
+                        <div class="menu-item-content">
+                            <h3>Mint Chocolate Chip Frappé <span class="price">$6.50</span></h3>
+                            <div class="subtitle">Cool mint meets rich chocolate</div>
+                            <p>A refreshing blend of mint, chocolate chips, coffee, and cream, creating a drink that tastes like your favorite ice cream in liquid form. Topped with whipped cream and chocolate shavings.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image iced-tea"></div>
+                        <div class="menu-item-content">
+                            <h3>Iced Green Tea Lemon <span class="price">$4.50</span></h3>
+                            <div class="subtitle">Zen refreshment with citrus zing</div>
+                            <p>Premium jasmine green tea chilled and infused with fresh lemon juice and a touch of honey. Light, refreshing, and perfectly balanced for a healthy afternoon pick-me-up.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Desserts Section -->
+            <section id="desserts" class="menu-section">
+                <div class="section-header">
+                    <h1><i class="fas fa-birthday-cake"></i> Sweet Desserts</h1>
+                    <p>Life is sweeter with the perfect dessert, and at La Norma Café, we believe every meal deserves a delightful ending. Our dessert collection is a love letter to all things sweet, featuring handcrafted treats that pair beautifully with our coffee or stand magnificently on their own.</p>
+                </div>
+                
+                <div class="menu-grid desserts-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-image cheesecake"></div>
+                        <div class="menu-item-content">
+                            <h3>New York Cheesecake <span class="price">$6.50</span></h3>
+                            <div class="subtitle">Creamy perfection on a graham crust</div>
+                            <p>Rich, velvety cheesecake made with premium cream cheese and finished with a delicate vanilla bean flavor. Served on our signature graham cracker crust and topped with your choice of berry compote or caramel drizzle.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image brownie"></div>
+                        <div class="menu-item-content">
+                            <h3>Chocolate Fudge Brownie <span class="price">$5.25</span></h3>
+                            <div class="subtitle">Decadent chocolate indulgence</div>
+                            <p>Dense, rich brownie made with Belgian dark chocolate and walnuts, served warm with a scoop of vanilla ice cream. This is chocolate therapy in its purest form.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image croissant"></div>
+                        <div class="menu-item-content">
+                            <h3>Butter Croissant <span class="price">$3.75</span></h3>
+                            <div class="subtitle">Flaky, buttery French perfection</div>
+                            <p>Handcrafted daily using traditional French techniques, our croissants are golden, flaky, and impossibly buttery. Perfect with coffee or filled with jam and cream.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image muffin"></div>
+                        <div class="menu-item-content">
+                            <h3>Blueberry Muffin <span class="price">$4.25</span></h3>
+                            <div class="subtitle">Bursting with fresh berry goodness</div>
+                            <p>Fluffy, tender muffin loaded with fresh blueberries and topped with a delicate streusel crumb. Made fresh daily and perfect for breakfast or an afternoon treat.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image tiramisu"></div>
+                        <div class="menu-item-content">
+                            <h3>Tiramisu <span class="price">$7.00</span></h3>
+                            <div class="subtitle">Italian elegance in every layer</div>
+                            <p>Coffee-soaked ladyfingers layered with mascarpone cream and dusted with cocoa powder. This classic Italian dessert is the perfect marriage of coffee and cream.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image danish"></div>
+                        <div class="menu-item-content">
+                            <h3>Apple Cinnamon Danish <span class="price">$4.50</span></h3>
+                            <div class="subtitle">Warm spices meet buttery pastry</div>
+                            <p>Flaky Danish pastry filled with spiced apple compote and finished with a sweet glaze. This comforting pastry tastes like autumn in every bite.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image lemon-tart"></div>
+                        <div class="menu-item-content">
+                            <h3>Lemon Tart <span class="price">$5.75</span></h3>
+                            <div class="subtitle">Bright, citrusy sophistication</div>
+                            <p>Buttery shortbread crust filled with silky lemon curd and topped with a delicate meringue. Light, refreshing, and beautifully balanced between sweet and tart.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image cookies"></div>
+                        <div class="menu-item-content">
+                            <h3>Chocolate Chip Cookies (3 pieces) <span class="price">$4.00</span></h3>
+                            <div class="subtitle">Childhood comfort, grown-up quality</div>
+                            <p>Soft-baked cookies with premium chocolate chips, perfectly golden and chewy. Made with real butter and high-quality chocolate for the ultimate nostalgic treat.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sandwiches Section -->
+            <section id="sandwiches" class="menu-section">
+                <div class="section-header">
+                    <h1><i class="fas fa-hamburger"></i> Fresh Sandwiches</h1>
+                    <p>Great food doesn't have to be complicated – it just needs to be made with care, quality ingredients, and a genuine desire to nourish. Our sandwich collection celebrates the art of simple, satisfying meals that fuel your day and delight your taste buds.</p>
+                </div>
+                
+                <div class="menu-grid sandwiches-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-image club-sandwich"></div>
+                        <div class="menu-item-content">
+                            <h3>Classic Club Sandwich <span class="price">$12.50</span></h3>
+                            <div class="subtitle">The ultimate triple-decker experience</div>
+                            <p>Triple-layered with roasted turkey, crispy bacon, fresh lettuce, ripe tomatoes, and creamy mayo on toasted sourdough. Served with a side of crispy fries and a pickle spear. This isn't just a sandwich – it's a complete meal experience.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image tuna-melt"></div>
+                        <div class="menu-item-content">
+                            <h3>Mediterranean Tuna Melt <span class="price">$10.75</span></h3>
+                            <div class="subtitle">Ocean freshness meets Mediterranean flair</div>
+                            <p>Premium albacore tuna mixed with Mediterranean herbs, capers, and olive oil, topped with melted Swiss cheese and sun-dried tomatoes on grilled focaccia bread.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image panini"></div>
+                        <div class="menu-item-content">
+                            <h3>Grilled Chicken Panini <span class="price">$11.25</span></h3>
+                            <div class="subtitle">Italian-inspired grilled perfection</div>
+                            <p>Tender grilled chicken breast with roasted red peppers, fresh mozzarella, basil pesto, and arugula pressed between ciabatta bread. Served hot with a crispy exterior and melty interior.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image veggie-wrap"></div>
+                        <div class="menu-item-content">
+                            <h3>Veggie Delight Wrap <span class="price">$9.50</span></h3>
+                            <div class="subtitle">Fresh, healthy, and incredibly satisfying</div>
+                            <p>Hummus-spread tortilla filled with fresh vegetables including cucumber, bell peppers, sprouts, avocado, shredded carrots, and mixed greens. Light yet filling and bursting with nutrients.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image pulled-pork"></div>
+                        <div class="menu-item-content">
+                            <h3>BBQ Pulled Pork Sandwich <span class="price">$13.00</span></h3>
+                            <div class="subtitle">Southern comfort with a smoky twist</div>
+                            <p>Slow-cooked pulled pork in our signature BBQ sauce, topped with coleslaw and served on a brioche bun. Messy, delicious, and worth every napkin.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image caprese"></div>
+                        <div class="menu-item-content">
+                            <h3>Caprese Sandwich <span class="price">$10.00</span></h3>
+                            <div class="subtitle">Italian simplicity at its finest</div>
+                            <p>Fresh mozzarella, ripe tomatoes, and basil leaves drizzled with balsamic glaze and olive oil on artisanal sourdough. Sometimes the simplest combinations are the most magical.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image turkey-avocado"></div>
+                        <div class="menu-item-content">
+                            <h3>Turkey & Avocado Club <span class="price">$11.50</span></h3>
+                            <div class="subtitle">Modern twist on a classic favorite</div>
+                            <p>Roasted turkey breast with sliced avocado, bacon, lettuce, tomato, and herb aioli on multigrain bread. Healthy fats meet delicious flavors in this contemporary club.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image breakfast-sandwich"></div>
+                        <div class="menu-item-content">
+                            <h3>Breakfast Sandwich All-Day <span class="price">$8.75</span></h3>
+                            <div class="subtitle">Morning comfort available anytime</div>
+                            <p>Scrambled eggs, breakfast sausage, melted cheddar cheese, and hash browns on a toasted English muffin. Because sometimes you want breakfast for lunch – and that's perfectly okay.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact Information</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Coffee Street, Bean City, BC 12345</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-CAFE</p>
+                    <p><i class="fas fa-envelope"></i> hello@lanormacafe.com</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Opening Hours</h3>
+                    <p>Monday - Friday: 6:00 AM - 8:00 PM</p>
+                    <p>Saturday: 7:00 AM - 9:00 PM</p>
+                    <p>Sunday: 7:00 AM - 7:00 PM</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <p>Stay connected for daily specials and coffee tips!</p>
+                    <p><i class="fab fa-instagram"></i> @lanormacafe</p>
+                    <p><i class="fab fa-facebook"></i> La Norma Café</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 La Norma Café. All rights reserved. | Made with <i class="fas fa-heart" style="color: #e74c3c;"></i> for coffee lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.menu-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all nav links
+            document.querySelectorAll('.menu-nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.add('active');
+            
+            // Add active class to selected nav link
+            document.getElementById(sectionName + '-nav').classList.add('active');
+            
+            // Smooth scroll to top of content
+            document.querySelector('.main-content').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Add hover effects to menu items
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Mobile menu functionality (if needed)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add loading animation to menu items
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                item.style.transition = 'all 0.6s ease';
+                observer.observe(item);
+            });
+        });
+    </script>
+</body>
+</html>
